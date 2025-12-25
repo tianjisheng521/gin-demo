@@ -1,0 +1,68 @@
+# 项目启动配置参数
+system:
+  name: Gin Devops Server
+  host: 0.0.0.0
+  port: 8080
+  # debug模式
+  model: debug
+  # release模式
+  #model: release
+  version: 0.0.1
+  enable_swagger: true
+
+# 数据库连接
+mysql:
+  host: 192.168.10.241
+  port: 3306
+  config: "charset=utf8mb4&parseTime=True&loc=Local"
+  db: gin-devops
+  user: root
+  password: qljl1rH.
+  log_level: dev
+
+# 日志文件配置
+logger:
+  level: debug
+  filename: ./log/myapp.log
+  max_size: 400
+  max_age: 30
+  max_backups: 15
+
+# jwt配置
+jwt:
+  secret: gin-devops
+  Issuer: admin
+  Expires: 24
+
+# redis配置
+redis:
+  #  address: 127.0.0.1:6379
+  host: 192.168.10.241
+  port: 6380
+  password: "qljl1rH."
+  db: 0
+
+# 文件上传配置
+upload:
+  path: ./uploads  # 文件存储路径
+  max_size: 10485760  # 最大文件大小（10MB，单位：字节）
+  allow_exts:  # 允许的文件扩展名
+    - jpg
+    - jpeg
+    - png
+    - gif
+    - bmp
+    - webp
+    - svg
+    - ico
+  url_prefix: /uploads  # 访问URL前缀
+
+# 监控配置
+monitor:
+  prometheus:
+    url: "http://192.168.10.241:9090"
+  pushgateway:
+    url: "http://192.168.10.241:9091"
+  agent:
+    heartbeat_server_url: "http://192.168.10.241:8000/api/v1/monitor/agent/heartbeat"
+    heartbeat_token: "agent-heartbeat-token-2024"

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User-Agent 测试页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .value {
+            color: #212529;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            text-align: right;
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #667eea;
+            color: white;
+        }
+
+        .refresh-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .refresh-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 User-Agent 信息检测</h1>
+
+        <div class="info-card">
+            <div class="info-item">
+                <span class="label">操作系统</span>
+                <span class="value">
+                    <span class="badge">{{.os}}</span>
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="label">浏览器</span>
+                <span class="value">
+                    <span class="badge">{{.browser}}</span>
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="label">IP 地址</span>
+                <span class="value">{{.ip}}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">地址描述</span>
+                <span class="value">{{.address}}</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-item">
+                <span class="label">完整 User-Agent</span>
+                <span class="value" style="font-size: 12px;">{{.userAgent}}</span>
+            </div>
+        </div>
+
+        <button class="refresh-btn" onclick="location.reload()">🔄 刷新页面</button>
+    </div>
+</body>
+</html>
+

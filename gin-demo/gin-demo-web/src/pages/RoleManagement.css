@@ -1,0 +1,528 @@
+.role-management {
+  padding: 0 clamp(24px, 4vw, 40px);
+  background: transparent;
+  min-height: calc(100vh - 100px);
+}
+
+.role-management .search-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(10, 14, 28, 0.92);
+  border: 1px solid rgba(0, 224, 255, 0.18);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 224, 255, 0.08);
+}
+
+.role-management .search-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.role-management .search-item label {
+  font-size: 14px;
+  color: #a0b4c9;
+  font-weight: 500;
+}
+
+.role-management .search-item input,
+.role-management .search-item select {
+  width: 220px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 14px;
+  color: #e8f0ff;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23e8f0ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.role-management .search-item input:focus,
+.role-management .search-item select:focus {
+  outline: none;
+  border-color: rgba(0, 224, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238fe3ff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  box-shadow: 0 0 12px rgba(0, 224, 255, 0.2);
+}
+
+.role-management .search-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.role-management .btn-search,
+.role-management .btn-reset {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.role-management .btn-search {
+  background: linear-gradient(135deg, rgba(0, 224, 255, 0.2), rgba(126, 87, 255, 0.2));
+  border: 1px solid rgba(0, 224, 255, 0.3);
+  color: #e8f0ff;
+}
+
+.role-management .btn-search:hover {
+  background: linear-gradient(135deg, rgba(0, 224, 255, 0.3), rgba(126, 87, 255, 0.3));
+  border-color: rgba(0, 224, 255, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 224, 255, 0.2);
+}
+
+.role-management .btn-reset {
+  background: rgba(242, 139, 130, 0.15);
+  border: 1px solid rgba(242, 139, 130, 0.3);
+  color: #e8f0ff;
+}
+
+.role-management .btn-reset:hover {
+  background: rgba(242, 139, 130, 0.25);
+  border-color: rgba(242, 139, 130, 0.5);
+  transform: translateY(-1px);
+}
+
+.role-management .action-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.role-management .btn-add,
+.role-management .btn-expand {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.role-management .btn-add {
+  background: linear-gradient(135deg, rgba(103, 194, 58, 0.2), rgba(76, 175, 80, 0.2));
+  border: 1px solid rgba(103, 194, 58, 0.3);
+  color: #e8f0ff;
+}
+
+.role-management .btn-add:hover {
+  background: linear-gradient(135deg, rgba(103, 194, 58, 0.3), rgba(76, 175, 80, 0.3));
+  border-color: rgba(103, 194, 58, 0.5);
+  transform: translateY(-1px);
+}
+
+.role-management .btn-expand {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e8f0ff;
+}
+
+.role-management .btn-expand:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 224, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.role-management .table-container {
+  background: rgba(10, 14, 28, 0.92);
+  border: 1px solid rgba(0, 224, 255, 0.18);
+  border-radius: 12px;
+  overflow-x: auto; /* 允许横向滚动 */
+  overflow-y: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 224, 255, 0.08);
+}
+
+.role-management .loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8fa4bd;
+  font-size: 14px;
+}
+
+.role-management .role-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed; /* 固定布局，精确控制列宽 */
+  min-width: 1040px;
+}
+
+.role-management .role-table thead {
+  background: rgba(0, 224, 255, 0.05);
+}
+
+.role-management .role-table th {
+  padding: 12px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: #a0b4c9;
+  border-bottom: 1px solid rgba(0, 224, 255, 0.15);
+  white-space: nowrap;
+}
+
+.role-management .role-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(0, 224, 255, 0.1);
+  color: #e8f0ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.role-management .role-table td:first-child {
+  width: 50px;
+  text-align: center;
+  padding: 12px 8px;
+}
+
+.role-management .role-table td:nth-child(2) {
+  width: 150px;
+}
+
+.role-management .role-table td:nth-child(3) {
+  width: 150px;
+}
+
+.role-management .role-table td:nth-child(4) {
+  width: 90px;
+}
+
+.role-management .role-table td:nth-child(5) {
+  width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.role-management .role-table td:nth-child(6) {
+  width: 160px;
+}
+
+.role-management .role-table td:last-child {
+  width: 240px;
+  white-space: nowrap;
+  padding: 12px 8px;
+}
+
+.role-management .role-table th:last-child {
+  width: 240px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+.role-management .role-table tbody tr:hover {
+  background: rgba(0, 224, 255, 0.05);
+}
+
+.role-management .empty-cell {
+  text-align: center;
+  color: #8fa4bd;
+  padding: 40px !important;
+}
+
+.role-management .action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-management .btn-action {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.role-management .btn-edit {
+  background: rgba(230, 162, 60, 0.15);
+  border: 1px solid rgba(230, 162, 60, 0.3);
+  color: #ffd54f;
+}
+
+.role-management .btn-view {
+  background: rgba(0, 224, 255, 0.15);
+  border: 1px solid rgba(0, 224, 255, 0.3);
+  color: #8fe3ff;
+}
+
+.role-management .btn-permission {
+  background: rgba(126, 87, 255, 0.15);
+  border: 1px solid rgba(126, 87, 255, 0.3);
+  color: #b8a5ff;
+}
+
+.role-management .btn-delete {
+  background: rgba(242, 139, 130, 0.15);
+  border: 1px solid rgba(242, 139, 130, 0.3);
+  color: #f28b82;
+}
+
+.role-management .status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.role-management .status-1 {
+  background: rgba(76, 175, 80, 0.15);
+  color: #81c784;
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.role-management .status-2 {
+  background: rgba(242, 139, 130, 0.15);
+  color: #f28b82;
+  border-color: rgba(242, 139, 130, 0.3);
+}
+
+.role-management .pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.role-management .page-btn {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8f0ff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.role-management .page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.role-management .page-info {
+  color: #8fa4bd;
+  font-size: 13px;
+}
+
+.role-management .page-size-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8f0ff;
+}
+
+/* 弹窗 */
+.role-management .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.role-management .modal-content {
+  background: rgba(10, 14, 28, 0.98);
+  border: 1px solid rgba(0, 224, 255, 0.3);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 224, 255, 0.2);
+}
+
+.role-management .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.role-management .modal-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #e8f0ff;
+}
+
+.role-management .modal-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #8fa4bd;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-management .modal-body {
+  padding: 20px;
+}
+
+.role-management .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.role-management .form-group {
+  margin-bottom: 20px;
+}
+
+.role-management .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8fa4bd;
+}
+
+.role-management .form-group .required {
+  color: #f28b82;
+}
+
+.role-management .form-group input,
+.role-management .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font-size: 14px;
+  color: #e8f0ff;
+  background: rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
+}
+
+.role-management .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+
+.role-management .btn-primary,
+.role-management .btn-secondary {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 600;
+}
+
+.role-management .btn-primary {
+  background: linear-gradient(135deg, rgba(0, 224, 255, 0.2), rgba(126, 87, 255, 0.2));
+  border-color: rgba(0, 224, 255, 0.3);
+  color: #e8f0ff;
+}
+
+.role-management .btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8f0ff;
+}
+
+/* 详情 */
+.role-management .detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.role-management .detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.role-management .detail-label {
+  color: #8fa4bd;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.role-management .detail-value {
+  color: #e8f0ff;
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 权限树 */
+.role-management .perm-menu-tree {
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.role-management .perm-menu-item {
+  padding: 6px 12px;
+}
+
+.role-management .perm-menu-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.role-management .perm-menu-name {
+  color: #e8f0ff;
+}
+
+.role-management .perm-menu-type {
+  margin-left: auto;
+  font-size: 12px;
+  color: #8fa4bd;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .role-management .form-row,
+  .role-management .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,37 @@
+.system-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 224, 255, 0.15);
+}
+
+.system-tab {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #a0b4c9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.system-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 224, 255, 0.3);
+  color: #e8f0ff;
+  transform: translateY(-2px);
+}
+
+.system-tab.active {
+  background: linear-gradient(135deg, rgba(0, 224, 255, 0.15), rgba(126, 87, 255, 0.15));
+  border-color: rgba(0, 224, 255, 0.4);
+  color: #8fe3ff;
+  box-shadow: 0 4px 12px rgba(0, 224, 255, 0.2);
+}
+

@@ -1,0 +1,2564 @@
+basePath: /api/v1
+definitions:
+  model.AddAccountAuthDto:
+    properties:
+      alias:
+        description: 别名
+        type: string
+      host:
+        description: IP地址
+        type: string
+      name:
+        description: 用户名
+        type: string
+      password:
+        description: 密码(明文)
+        type: string
+      port:
+        description: 端口
+        type: integer
+      remark:
+        description: 备注
+        type: string
+      type:
+        description: 类型
+        type: integer
+    required:
+    - alias
+    - host
+    - name
+    - password
+    - port
+    - type
+    type: object
+  model.AddBusinessGroupDto:
+    properties:
+      code:
+        description: 分组编码
+        type: string
+      description:
+        description: 描述
+        type: string
+      name:
+        description: 分组名称
+        type: string
+      parentId:
+        description: 父级ID，0表示顶级
+        type: integer
+      sort:
+        description: 排序
+        type: integer
+      status:
+        description: 状态：1-启用，2-禁用
+        type: integer
+    required:
+    - code
+    - name
+    - status
+    type: object
+  model.AddHostDto:
+    properties:
+      billingType:
+        description: 计费方式
+        type: string
+      cpu:
+        description: CPU信息
+        type: string
+      disk:
+        description: 磁盘信息
+        type: string
+      expireTime:
+        description: 到期时间（可选）
+        type: string
+      groupId:
+        description: 分组ID
+        type: integer
+      hostName:
+        description: 名称
+        type: string
+      instanceId:
+        description: 实例ID
+        type: string
+      memory:
+        description: 内存信息
+        type: string
+      name:
+        description: ecs主机名称
+        type: string
+      os:
+        description: 操作系统
+        type: string
+      privateIp:
+        description: 私网IP
+        type: string
+      publicIp:
+        description: 公网IP
+        type: string
+      region:
+        description: 区域
+        type: string
+      remark:
+        description: 备注
+        type: string
+      sshIp:
+        description: SSH连接IP
+        type: string
+      sshKeyId:
+        description: SSH凭据ID
+        type: integer
+      sshName:
+        description: SSH用户名
+        type: string
+      sshPort:
+        description: SSH端口，默认22
+        type: integer
+      status:
+        description: 状态:1->认证成功,2->未认证,3->认证失败
+        type: integer
+      vendor:
+        description: 1->自建,2->阿里云,3->腾讯云
+        type: integer
+    required:
+    - groupId
+    - hostName
+    - name
+    - sshIp
+    type: object
+  model.AddMenuDto:
+    properties:
+      icon:
+        description: 菜单图标
+        type: string
+      menu_name:
+        description: 菜单名称
+        type: string
+      menu_status:
+        description: 启用状态：1->禁用；2->启用
+        maximum: 2
+        minimum: 1
+        type: integer
+      menu_type:
+        description: 菜单类型：1->目录；2->菜单；3->按钮
+        maximum: 3
+        minimum: 1
+        type: integer
+      parent_id:
+        description: 父菜单id（顶级菜单为0，允许0值）
+        minimum: 0
+        type: integer
+      sort:
+        description: 排序
+        type: integer
+      url:
+        description: 菜单url
+        type: string
+      value:
+        description: 权限值
+        type: string
+    required:
+    - menu_name
+    - menu_status
+    - menu_type
+    type: object
+  model.AddUserDto:
+    properties:
+      deptId:
+        description: 部门id
+        type: integer
+      email:
+        description: 邮箱
+        type: string
+      nickname:
+        description: 昵称
+        type: string
+      note:
+        description: 备注
+        type: string
+      password:
+        description: 密码
+        type: string
+      phone:
+        description: 手机号
+        type: string
+      postId:
+        description: 岗位id
+        type: integer
+      roleId:
+        description: 角色id
+        type: integer
+      status:
+        description: 状态：1->启用,2->禁用
+        type: integer
+      username:
+        description: 用户名
+        type: string
+    required:
+    - deptId
+    - email
+    - nickname
+    - password
+    - phone
+    - postId
+    - roleId
+    - status
+    - username
+    type: object
+  model.AddUserRoleDto:
+    properties:
+      description:
+        description: 描述
+        type: string
+      roleKey:
+        description: 角色key
+        type: string
+      roleName:
+        description: 角色名称
+        type: string
+      status:
+        description: 状态：1->启用,2->禁用
+        type: integer
+    type: object
+  model.AssignPermissionDto:
+    properties:
+      menu_ids:
+        description: 菜单ID列表
+        items:
+          type: integer
+        type: array
+      roleId:
+        description: 角色ID
+        type: integer
+    required:
+    - roleId
+    type: object
+  model.BatchDeleteSysOperationLogDto:
+    properties:
+      ids:
+        description: id列表
+        items:
+          type: integer
+        type: array
+    type: object
+  model.BusinessGroup:
+    properties:
+      children:
+        description: 子分组列表
+        items:
+          $ref: '#/definitions/model.BusinessGroup'
+        type: array
+      code:
+        description: 分组编码（唯一）
+        type: string
+      create_time:
+        description: 创建时间
+        type: string
+      description:
+        description: 描述
+        type: string
+      host_count:
+        description: 主机数量（虚拟字段，包含所有子分组的主机数量）
+        type: integer
+      hosts:
+        description: 关联的主机列表
+        items:
+          $ref: '#/definitions/model.Host'
+        type: array
+      id:
+        description: ID
+        type: integer
+      name:
+        description: 分组名称
+        type: string
+      parent_id:
+        description: 父级ID，0表示顶级
+        type: integer
+      sort:
+        description: 排序
+        type: integer
+      status:
+        description: 状态：1-启用，2-禁用
+        type: integer
+    type: object
+  model.DelUserLoginInfoDto:
+    properties:
+      ids:
+        description: Id列表
+        items:
+          type: integer
+        type: array
+    type: object
+  model.DelUserPostDto:
+    properties:
+      ids:
+        description: Id列表
+        items:
+          type: integer
+        type: array
+    type: object
+  model.DeleteMenuDto:
+    properties:
+      ids:
+        description: 菜单ID列表（批量删除）
+        items:
+          type: integer
+        type: array
+    type: object
+  model.DeleteUserDto:
+    properties:
+      ids:
+        description: 用户ID列表（批量删除）
+        items:
+          type: integer
+        type: array
+    type: object
+  model.Dept:
+    properties:
+      children:
+        description: 子集
+        items:
+          $ref: '#/definitions/model.Dept'
+        type: array
+      create_time:
+        description: 创建时间
+        type: string
+      dept_name:
+        description: 部门名称
+        type: string
+      dept_status:
+        description: 部门状态（1->正常 2->停用）
+        type: integer
+      dept_type:
+        description: 部门类型（1->公司, 2->中心，3->部门）
+        type: integer
+      id:
+        description: ID
+        type: integer
+      parent_id:
+        description: 父id
+        type: integer
+    type: object
+  model.Host:
+    properties:
+      billingType:
+        description: 计费方式
+        type: string
+      cpu:
+        description: CPU信息
+        type: string
+      createTime:
+        description: 创建时间
+        type: string
+      disk:
+        description: 磁盘信息
+        type: string
+      expireTime:
+        description: 到期时间
+        type: string
+      group:
+        allOf:
+        - $ref: '#/definitions/model.BusinessGroup'
+        description: 关联的分组
+      groupId:
+        description: 分组ID
+        type: integer
+      hostName:
+        description: 名称
+        type: string
+      id:
+        description: ID
+        type: integer
+      instanceId:
+        description: 实例ID
+        type: string
+      memory:
+        description: 内存信息
+        type: string
+      name:
+        description: ecs主机名称
+        type: string
+      os:
+        description: 操作系统
+        type: string
+      privateIp:
+        description: 私网IP
+        type: string
+      publicIp:
+        description: 公网IP
+        type: string
+      region:
+        description: 区域
+        type: string
+      remark:
+        description: 备注
+        type: string
+      sshIp:
+        description: SSH连接IP
+        type: string
+      sshKeyId:
+        description: SSH凭据ID
+        type: integer
+      sshName:
+        description: SSH用户名
+        type: string
+      sshPort:
+        description: SSH端口
+        type: integer
+      status:
+        description: 状态:1->认证成功,2->未认证,3->认证失败
+        type: integer
+      updateTime:
+        description: 更新时间
+        type: string
+      vendor:
+        description: 1->自建,2->阿里云,3->腾讯云
+        type: integer
+    type: object
+  model.LoginDto:
+    properties:
+      id_key:
+        type: string
+      image:
+        maxLength: 6
+        minLength: 4
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - id_key
+    - image
+    - password
+    - username
+    type: object
+  model.Post:
+    properties:
+      create_time:
+        description: 创建时间
+        type: string
+      id:
+        description: ID
+        type: integer
+      post_code:
+        description: 岗位编码
+        type: string
+      post_name:
+        description: 岗位名称
+        type: string
+      post_status:
+        description: 状态（1->正常 2->停用）
+        type: integer
+      remark:
+        description: 备注
+        type: string
+    type: object
+  model.ResetPasswordDto:
+    properties:
+      id:
+        description: 用户ID
+        type: integer
+      password:
+        description: 新密码
+        type: string
+    required:
+    - id
+    - password
+    type: object
+  model.UpdateAccountAuthDto:
+    properties:
+      alias:
+        description: 别名
+        type: string
+      host:
+        description: IP地址
+        type: string
+      id:
+        description: 账号ID
+        type: integer
+      name:
+        description: 用户名
+        type: string
+      password:
+        description: 密码(明文，可选，为空则不更新)
+        type: string
+      port:
+        description: 端口
+        type: integer
+      remark:
+        description: 备注
+        type: string
+      type:
+        description: 类型
+        type: integer
+    required:
+    - alias
+    - host
+    - id
+    - name
+    - port
+    - type
+    type: object
+  model.UpdateBusinessGroupDto:
+    properties:
+      code:
+        description: 分组编码
+        type: string
+      description:
+        description: 描述
+        type: string
+      id:
+        description: 业务分组ID
+        type: integer
+      name:
+        description: 分组名称
+        type: string
+      parentId:
+        description: 父级ID，0表示顶级
+        type: integer
+      sort:
+        description: 排序
+        type: integer
+      status:
+        description: 状态：1-启用，2-禁用
+        type: integer
+    required:
+    - code
+    - id
+    - name
+    - status
+    type: object
+  model.UpdateHostDto:
+    properties:
+      billingType:
+        description: 计费方式
+        type: string
+      cpu:
+        description: CPU信息
+        type: string
+      disk:
+        description: 磁盘信息
+        type: string
+      expireTime:
+        description: 到期时间（可选）
+        type: string
+      groupId:
+        description: 分组ID
+        type: integer
+      hostName:
+        description: 名称
+        type: string
+      id:
+        description: 主机ID
+        type: integer
+      instanceId:
+        description: 实例ID
+        type: string
+      memory:
+        description: 内存信息
+        type: string
+      name:
+        description: ecs主机名称
+        type: string
+      os:
+        description: 操作系统
+        type: string
+      privateIp:
+        description: 私网IP
+        type: string
+      publicIp:
+        description: 公网IP
+        type: string
+      region:
+        description: 区域
+        type: string
+      remark:
+        description: 备注
+        type: string
+      sshIp:
+        description: SSH连接IP
+        type: string
+      sshKeyId:
+        description: SSH凭据ID
+        type: integer
+      sshName:
+        description: SSH用户名
+        type: string
+      sshPort:
+        description: SSH端口
+        type: integer
+      status:
+        description: 状态:1->认证成功,2->未认证,3->认证失败
+        type: integer
+      vendor:
+        description: 1->自建,2->阿里云,3->腾讯云
+        type: integer
+    required:
+    - groupId
+    - hostName
+    - id
+    - name
+    - sshIp
+    type: object
+  model.UpdateMenuDto:
+    properties:
+      icon:
+        description: 菜单图标
+        type: string
+      id:
+        description: 菜单ID
+        type: integer
+      menu_name:
+        description: 菜单名称
+        type: string
+      menu_status:
+        description: 启用状态：1->禁用；2->启用
+        maximum: 2
+        minimum: 1
+        type: integer
+      menu_type:
+        description: 菜单类型：1->目录；2->菜单；3->按钮
+        maximum: 3
+        minimum: 1
+        type: integer
+      parent_id:
+        description: 父菜单id（顶级菜单为0，允许0值）
+        minimum: 0
+        type: integer
+      sort:
+        description: 排序
+        type: integer
+      url:
+        description: 菜单url
+        type: string
+      value:
+        description: 权限值
+        type: string
+    required:
+    - id
+    - menu_name
+    - menu_status
+    - menu_type
+    type: object
+  model.UpdatePasswordDto:
+    properties:
+      newPassword:
+        description: 新密码
+        type: string
+      oldPassword:
+        description: 旧密码
+        type: string
+    required:
+    - newPassword
+    - oldPassword
+    type: object
+  model.UpdateProfileDto:
+    properties:
+      email:
+        description: 邮箱
+        type: string
+      icon:
+        description: 头像
+        type: string
+      nickname:
+        description: 昵称
+        type: string
+      note:
+        description: 备注
+        type: string
+      phone:
+        description: 手机号
+        type: string
+    type: object
+  model.UpdateUserDto:
+    properties:
+      deptId:
+        description: 部门id
+        type: integer
+      email:
+        description: 邮箱
+        type: string
+      id:
+        description: 用户ID
+        type: integer
+      nickname:
+        description: 昵称
+        type: string
+      note:
+        description: 备注
+        type: string
+      phone:
+        description: 手机号
+        type: string
+      postId:
+        description: 岗位id
+        type: integer
+      roleId:
+        description: 角色id
+        type: integer
+      status:
+        description: 状态：1->启用,2->禁用
+        type: integer
+      username:
+        description: 用户名
+        type: string
+    required:
+    - deptId
+    - email
+    - id
+    - nickname
+    - phone
+    - postId
+    - roleId
+    - status
+    - username
+    type: object
+  model.UpdateUserPostStatusDto:
+    properties:
+      id:
+        description: ID
+        type: integer
+      postStatus:
+        description: 状态（1->正常 2->停用）
+        type: integer
+    type: object
+  model.UpdateUserRoleDto:
+    properties:
+      description:
+        description: 描述
+        type: string
+      id:
+        description: Id
+        type: integer
+      roleKey:
+        description: 角色key
+        type: string
+      roleName:
+        description: 角色名称
+        type: string
+      status:
+        description: 状态：1->启用,2->禁用
+        type: integer
+    type: object
+  model.UpdateUserRoleStatusDto:
+    properties:
+      id:
+        description: ID
+        type: integer
+      status:
+        description: 状态：1->启用,2->禁用
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: Gin Devops 接口文档
+  title: Gin Devops Server API
+  version: 0.0.1
+paths:
+  /api/v1/captcha:
+    get:
+      description: 返回验证码图片的 base64 以及对应的 idKey
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: idKey 与 base64 图片
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取图形验证码
+      tags:
+      - 公共接口
+  /api/v1/cmdb/business-groups:
+    get:
+      description: 获取所有业务分组列表（树形结构）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含业务分组列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取所有业务分组
+      tags:
+      - 业务分组管理
+    post:
+      consumes:
+      - application/json
+      description: 新增业务分组
+      parameters:
+      - description: 业务分组信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddBusinessGroupDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建业务分组
+      tags:
+      - 业务分组管理
+    put:
+      consumes:
+      - application/json
+      description: 修改业务分组信息
+      parameters:
+      - description: 业务分组信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateBusinessGroupDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改业务分组
+      tags:
+      - 业务分组管理
+  /api/v1/cmdb/business-groups/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除业务分组
+      parameters:
+      - description: 业务分组ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除业务分组
+      tags:
+      - 业务分组管理
+  /api/v1/cmdb/business-groups/name:
+    get:
+      description: 通过业务分组名称查询业务分组信息
+      parameters:
+      - description: 业务分组名称
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含业务分组信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据名称查询业务分组
+      tags:
+      - 业务分组管理
+  /api/v1/cmdb/business-groups/with-hosts:
+    get:
+      description: 获取所有业务分组列表（树形结构）及每个分组关联的主机
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含业务分组列表及关联主机
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取所有业务分组及关联主机
+      tags:
+      - 业务分组管理
+  /api/v1/cmdb/hosts:
+    get:
+      description: 分页查询主机，支持关键字搜索和状态筛选
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（主机名、IP等）
+        in: query
+        name: key
+        type: string
+      - description: 状态：1-认证成功，2-未认证，3-认证失败
+        in: query
+        name: status
+        type: integer
+      - default: create_time DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取主机列表
+      tags:
+      - 主机管理
+    post:
+      consumes:
+      - application/json
+      description: 新增主机
+      parameters:
+      - description: 主机信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddHostDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建主机
+      tags:
+      - 主机管理
+    put:
+      consumes:
+      - application/json
+      description: 修改主机信息
+      parameters:
+      - description: 主机信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateHostDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改主机
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除主机
+      parameters:
+      - description: 主机ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除主机
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/{id}/sync:
+    post:
+      consumes:
+      - application/json
+      description: 根据主机ID同步主机的基本信息（CPU、内存、磁盘、操作系统等）
+      parameters:
+      - description: 主机ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 主机基本信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.Host'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 同步主机基本信息
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/all:
+    get:
+      description: 获取所有主机列表，不分页
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含主机列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取主机列表
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/group:
+    get:
+      description: 查询指定业务分组下的所有主机
+      parameters:
+      - description: 业务分组ID
+        in: query
+        name: group_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含主机列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据业务分组ID获取主机列表
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/import:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 上传Excel文件并批量导入主机信息
+      parameters:
+      - description: Excel文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 从Excel导入主机
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/info:
+    get:
+      description: 通过主机 ID 查询主机详情
+      parameters:
+      - description: 主机ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含主机信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询主机详情
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/name:
+    get:
+      description: 通过主机名称查询主机信息
+      parameters:
+      - description: 主机名称
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含主机信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据名称查询主机
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/search/ip:
+    get:
+      description: 根据IP地址查询主机（支持内网IP、公网IP、SSH IP）
+      parameters:
+      - description: IP地址
+        in: query
+        name: ip
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含主机列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据IP查询
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/search/name:
+    get:
+      description: 根据主机名称进行模糊查询
+      parameters:
+      - description: 主机名称（支持模糊匹配）
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含主机列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据主机名称模糊查询
+      tags:
+      - 主机管理
+  /api/v1/cmdb/hosts/status:
+    get:
+      description: 根据主机状态查询主机列表
+      parameters:
+      - description: 状态：1-认证成功，2-未认证，3-认证失败
+        in: query
+        name: status
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含主机列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据状态查询
+      tags:
+      - 主机管理
+  /api/v1/config-center/account-auth:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询账号，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（别名、IP、用户名）
+        in: query
+        name: key
+        type: string
+      - default: created_at DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取账号列表
+      tags:
+      - 账号认证管理
+    post:
+      consumes:
+      - application/json
+      description: 新增账号认证信息
+      parameters:
+      - description: 账号信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddAccountAuthDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建账号
+      tags:
+      - 账号认证管理
+    put:
+      consumes:
+      - application/json
+      description: 修改账号信息
+      parameters:
+      - description: 账号信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateAccountAuthDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改账号
+      tags:
+      - 账号认证管理
+  /api/v1/config-center/account-auth/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除账号
+      parameters:
+      - description: 账号ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除账号
+      tags:
+      - 账号认证管理
+  /api/v1/config-center/account-auth/alias:
+    get:
+      description: 根据账号别名查询账号信息
+      parameters:
+      - description: 账号别名
+        in: query
+        name: alias
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含账号信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据别名查询账号
+      tags:
+      - 账号认证管理
+  /api/v1/config-center/account-auth/all:
+    get:
+      description: 获取所有账号列表（不分页）
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含账号列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取所有账号列表
+      tags:
+      - 账号认证管理
+  /api/v1/config-center/account-auth/decrypt-password:
+    get:
+      description: 根据账号ID解密密码
+      parameters:
+      - description: 账号ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含解密后的密码
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 解密密码
+      tags:
+      - 账号认证管理
+  /api/v1/config-center/account-auth/info:
+    get:
+      description: 通过账号 ID 查询账号详情
+      parameters:
+      - description: 账号ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含账号信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询账号详情
+      tags:
+      - 账号认证管理
+  /api/v1/config-center/account-auth/type:
+    get:
+      description: 根据账号类型查询账号列表
+      parameters:
+      - description: 账号类型
+        in: query
+        name: type
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含账号列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据类型查询账号
+      tags:
+      - 账号认证管理
+  /api/v1/depts:
+    get:
+      description: 查询所有部门，返回树形结构
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含部门树形列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询部门列表
+      tags:
+      - 部门管理
+    post:
+      consumes:
+      - application/json
+      description: 新增部门信息
+      parameters:
+      - description: 部门信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.Dept'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 新增部门
+      tags:
+      - 部门管理
+    put:
+      consumes:
+      - application/json
+      description: 修改部门信息
+      parameters:
+      - description: 部门信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.Dept'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改部门
+      tags:
+      - 部门管理
+  /api/v1/depts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除部门
+      parameters:
+      - description: 部门ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除部门
+      tags:
+      - 部门管理
+  /api/v1/depts/info:
+    get:
+      description: 通过部门 ID 查询部门详情
+      parameters:
+      - description: 部门ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含部门信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据id查询部门
+      tags:
+      - 部门管理
+  /api/v1/depts/select:
+    get:
+      description: 获取部门下拉列表，返回DeptVo格式
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含部门列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 部门下拉列表
+      tags:
+      - 部门管理
+  /api/v1/depts/users:
+    get:
+      description: 获取指定部门下的所有用户列表
+      parameters:
+      - description: 部门ID
+        in: query
+        name: dept_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含用户列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取某部门下的所有用户
+      tags:
+      - 部门管理
+  /api/v1/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录接口，需要验证码和用户名密码
+      parameters:
+      - description: 登录信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.LoginDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含 token 和用户信息
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 参数错误或验证码错误
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: 用户名或密码错误
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 用户登录
+      tags:
+      - 公共接口
+  /api/v1/loginInfo:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询登录日志，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（用户名、IP、登录地点）
+        in: query
+        name: key
+        type: string
+      - default: login_time DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取登录日志列表
+      tags:
+      - 登录日志管理
+  /api/v1/loginInfo/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 通过ID删除单条登录日志
+      parameters:
+      - description: 登录日志ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据id删除登录日志
+      tags:
+      - 登录日志管理
+  /api/v1/loginInfo/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID列表批量删除登录日志
+      parameters:
+      - description: ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.DelUserLoginInfoDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 批量删除登录日志
+      tags:
+      - 登录日志管理
+  /api/v1/loginInfo/clear:
+    delete:
+      consumes:
+      - application/json
+      description: 清空所有登录日志记录
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 清空登录日志
+      tags:
+      - 登录日志管理
+  /api/v1/menus:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询菜单，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（菜单名称、权限值、URL）
+        in: query
+        name: key
+        type: string
+      - default: '"sort ASC, create_time DESC"'
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含菜单列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取菜单列表
+      tags:
+      - 菜单管理
+    post:
+      consumes:
+      - application/json
+      description: 新增菜单信息
+      parameters:
+      - description: 菜单信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddMenuDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建菜单
+      tags:
+      - 菜单管理
+    put:
+      consumes:
+      - application/json
+      description: 修改菜单信息
+      parameters:
+      - description: 菜单信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateMenuDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改菜单
+      tags:
+      - 菜单管理
+  /api/v1/menus/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除菜单
+      parameters:
+      - description: 菜单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除菜单
+      tags:
+      - 菜单管理
+  /api/v1/menus/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID列表批量删除菜单
+      parameters:
+      - description: 菜单ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.DeleteMenuDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 批量删除菜单
+      tags:
+      - 菜单管理
+  /api/v1/menus/info:
+    get:
+      description: 通过菜单 ID 查询菜单详情
+      parameters:
+      - description: 菜单ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含菜单信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据id查询菜单
+      tags:
+      - 菜单管理
+  /api/v1/operationLogs:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询操作日志，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（用户名、IP、URL、操作描述）
+        in: query
+        name: key
+        type: string
+      - default: create_time DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取操作日志列表
+      tags:
+      - 操作日志管理
+  /api/v1/operationLogs/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 通过ID删除单条操作日志
+      parameters:
+      - description: 操作日志ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据id删除操作日志
+      tags:
+      - 操作日志管理
+  /api/v1/operationLogs/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID列表批量删除操作日志
+      parameters:
+      - description: ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.BatchDeleteSysOperationLogDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 批量删除操作日志
+      tags:
+      - 操作日志管理
+  /api/v1/operationLogs/clear:
+    delete:
+      consumes:
+      - application/json
+      description: 清空所有操作日志记录
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 清空操作日志
+      tags:
+      - 操作日志管理
+  /api/v1/posts:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询岗位，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（岗位编码、岗位名称）
+        in: query
+        name: key
+        type: string
+      - default: create_time DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取岗位列表
+      tags:
+      - 岗位管理
+    post:
+      consumes:
+      - application/json
+      description: 新增岗位信息
+      parameters:
+      - description: 岗位信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.Post'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建岗位
+      tags:
+      - 岗位管理
+    put:
+      consumes:
+      - application/json
+      description: 修改岗位信息
+      parameters:
+      - description: 岗位信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.Post'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改岗位
+      tags:
+      - 岗位管理
+  /api/v1/posts/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除岗位
+      parameters:
+      - description: 岗位ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除岗位
+      tags:
+      - 岗位管理
+  /api/v1/posts/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID列表批量删除岗位
+      parameters:
+      - description: ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.DelUserPostDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 批量删除岗位
+      tags:
+      - 岗位管理
+  /api/v1/posts/info:
+    get:
+      description: 通过岗位 ID 查询岗位详情
+      parameters:
+      - description: 岗位ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含岗位信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询岗位详情
+      tags:
+      - 岗位管理
+  /api/v1/posts/select:
+    get:
+      description: 获取所有正常状态的岗位，用于下拉选择
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含岗位列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取岗位下拉列表
+      tags:
+      - 岗位管理
+  /api/v1/posts/status:
+    put:
+      consumes:
+      - application/json
+      description: 启用或停用岗位
+      parameters:
+      - description: 状态信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateUserPostStatusDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改岗位状态
+      tags:
+      - 岗位管理
+  /api/v1/roles:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询角色，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（角色名称、角色编码）
+        in: query
+        name: key
+        type: string
+      - default: create_time DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取角色列表
+      tags:
+      - 角色管理
+    post:
+      consumes:
+      - application/json
+      description: 新增角色信息
+      parameters:
+      - description: 角色信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddUserRoleDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建角色
+      tags:
+      - 角色管理
+    put:
+      consumes:
+      - application/json
+      description: 修改角色信息
+      parameters:
+      - description: 角色信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateUserRoleDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改角色
+      tags:
+      - 角色管理
+  /api/v1/roles/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除角色
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除角色
+      tags:
+      - 角色管理
+  /api/v1/roles/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID列表批量删除角色
+      parameters:
+      - description: ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 批量删除角色
+      tags:
+      - 角色管理
+  /api/v1/roles/info:
+    get:
+      description: 通过角色 ID 查询角色详情
+      parameters:
+      - description: 角色ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含角色信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询角色详情
+      tags:
+      - 角色管理
+  /api/v1/roles/menus:
+    get:
+      description: 获取角色已分配的菜单ID列表
+      parameters:
+      - description: 角色ID
+        in: query
+        name: role_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含菜单ID列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询角色菜单id列表
+      tags:
+      - 角色管理
+  /api/v1/roles/permission:
+    post:
+      consumes:
+      - application/json
+      description: 为角色分配菜单权限
+      parameters:
+      - description: 权限分配信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AssignPermissionDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分配权限
+      tags:
+      - 角色管理
+  /api/v1/roles/status:
+    put:
+      consumes:
+      - application/json
+      description: 启用或禁用角色
+      parameters:
+      - description: 状态信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateUserRoleStatusDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改角色状态
+      tags:
+      - 角色管理
+  /api/v1/upload/image:
+    post:
+      consumes:
+      - multipart/form-data
+      description: 上传图片文件，支持jpg、jpeg、png、gif、bmp、webp、svg、ico等格式
+      parameters:
+      - description: 图片文件
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含文件URL等信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 上传图片
+      tags:
+      - 文件上传
+  /api/v1/upload/images:
+    get:
+      consumes:
+      - application/json
+      description: 获取uploads目录下所有已上传的图片URL列表
+      parameters:
+      - description: 返回数量限制，默认20，最大100
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含图片URL列表
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取已上传的图片列表
+      tags:
+      - 文件上传
+  /api/v1/users:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询用户，支持关键字搜索
+      parameters:
+      - default: 1
+        description: 页码
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: 每页数量
+        in: query
+        name: limit
+        type: integer
+      - description: 搜索关键字（用户名、昵称、邮箱、手机号）
+        in: query
+        name: key
+        type: string
+      - default: create_time DESC
+        description: 排序字段
+        in: query
+        name: sort
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，包含列表和总数
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 分页获取用户列表
+      tags:
+      - 用户管理
+    post:
+      consumes:
+      - application/json
+      description: 新增用户并分配角色
+      parameters:
+      - description: 用户信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.AddUserDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 创建用户
+      tags:
+      - 用户管理
+    put:
+      consumes:
+      - application/json
+      description: 修改用户信息并更新角色关联
+      parameters:
+      - description: 用户信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateUserDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改用户
+      tags:
+      - 用户管理
+  /api/v1/users/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除用户
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 删除用户
+      tags:
+      - 用户管理
+  /api/v1/users/{id}/password:
+    put:
+      consumes:
+      - application/json
+      description: 用户修改自己的密码
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 密码信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdatePasswordDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改个人密码
+      tags:
+      - 用户管理
+  /api/v1/users/{id}/profile:
+    put:
+      consumes:
+      - application/json
+      description: 用户修改自己的个人信息
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 个人信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.UpdateProfileDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改个人信息
+      tags:
+      - 用户管理
+  /api/v1/users/{id}/status:
+    put:
+      consumes:
+      - application/json
+      description: 启用或禁用用户账号
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 状态：1-启用，2-禁用
+        in: query
+        name: status
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 修改用户状态
+      tags:
+      - 用户管理
+  /api/v1/users/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID列表批量删除用户
+      parameters:
+      - description: ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.DeleteUserDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 批量删除用户
+      tags:
+      - 用户管理
+  /api/v1/users/info:
+    get:
+      description: 通过用户 ID 查询用户详情
+      parameters:
+      - description: 用户ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应，含用户信息
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 查询用户详情
+      tags:
+      - 用户管理
+  /api/v1/users/reset-password:
+    put:
+      consumes:
+      - application/json
+      description: 管理员重置用户密码
+      parameters:
+      - description: 重置密码信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/model.ResetPasswordDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 统一响应
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 重置密码
+      tags:
+      - 用户管理
+schemes:
+- http
+swagger: "2.0"

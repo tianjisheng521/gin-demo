@@ -1,0 +1,39 @@
+# 编译后的二进制文件
+tmp/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# 测试文件
+*.test
+*.out
+
+# 依赖目录
+vendor/
+
+# Go 工作区文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 日志文件
+log/
+*.log
+
+# 上传文件（根据实际情况决定是否忽略）
+# uploads/
+
+# 配置文件（如果包含敏感信息）
+# config.yaml
+
+# Air 构建日志
+build-errors.log
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
